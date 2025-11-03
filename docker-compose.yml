@@ -1,0 +1,13 @@
+services:
+  nginx-dav:
+    build: .
+    container_name: nginx-dav
+    ports:
+      - "8080:80"
+    volumes:
+      - /mnt/srv/Docker/data/tiddlywiki:/data
+      - ./default.conf:/etc/nginx/http.d/default.conf
+    environment:
+      - UID=1000
+      - GID=1000
+    restart: unless-stopped
